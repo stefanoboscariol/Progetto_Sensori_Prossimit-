@@ -2,6 +2,7 @@ int SensoreOttico = 6;
 int LedRosso = 4;
 int SensoreMetallo = 5;
 int LedGiallo = 3;
+int LedVerde = 2;
 
 void setup () {
   Serial.begin(115200);
@@ -9,34 +10,38 @@ void setup () {
   pinMode (SensoreMetallo, INPUT);
   pinMode (LedRosso, OUTPUT);
   pinMode (LedGiallo, OUTPUT);
+  pinMode (LedVerde, OUTPUT);
 }
 
 void loop () {
-  delay(1000);
+  delay(350);
   digitalWrite (LedRosso, LOW);
+  digitalWrite (LedGiallo, LOW);
+  digitalWrite (LedVerde, LOW);
   int dataOggetto = digitalRead(SensoreOttico);
   int dataMetallo = digitalRead(SensoreMetallo);
-  if(dataOggetto==LOW){                                                          //LOW sensore Ottico = VEDE
-    digitalWrite(LedRosso, HIGH);
-    digitalWrite(LedGiallo, LOW);                                         
+  if(dataOggetto==LOW){                                                     
     if(dataMetallo==HIGH){                                                      //HIGH sensore Metalli = Si metallo
       Serial.println("Oggetto Rilevato, è un metallo");
-      digitalWrite(LedRosso,HIGH);
+      digitalWrite(LedVerde,HIGH);
       digitalWrite(LedGiallo, HIGH);
     }else{
-      Serial.println("Oggetto Rilevano, NON è un metallo");   
-      digitalWrite(LedRosso, HIGH);
+      Serial.println("Oggetto Rilevato, NON è un metallo");   
+      digitalWrite(LedVerde, HIGH);
       digitalWrite(LedGiallo, LOW);                                                //LOW senosre Metalli = NON metallo 
     }
   }else{
-    digitalWrite(LedRosso, LOW);
+    digitalWrite(LedVerde, LOW);
     digitalWrite(LedGiallo, LOW);
     if(dataMetallo==LOW){
       Serial.println("Oggetto NON rilevato");
-      //digitalWrite(LedVerde, LOW);
+      digitalWrite(LedRosso, LOW);
     }else{
-      Serial.println("ERRORE - Oggetto NON presente");
-      //digitalWrite(ledVerde, HIGH);
+      Serial.println("ERRORE - Oggetto NON presente | Rilevamento avvenuto erroneamente");
+      digitalWrite(LedRosso, HIGH);
+      delay(200);
+      digitalWrite(LedRosso, LOW);
+      delay(200);
     }
   }
 }
